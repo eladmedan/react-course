@@ -1,59 +1,53 @@
-import { useState } from 'react' 
-import { AppHeader } from './AppHeader'
-import { IceCreamResult } from './components/IceCreamResult'
-import { AppButton } from './components/button/AppButton'
-import { AppLayout } from './layouts/AppLayout'
- 
- 
+import { useState } from "react";
+import { AppHeader } from "./AppHeader";
+import { IceCreamResult } from "./components/IceCreamResult";
+import { AppButton } from "./components/button/AppButton";
+import { AppLayout } from "./layouts/AppLayout";
+import { ServingType } from "./models/ServingType";
+import { Controls } from "./Controls";
+
 export function App() {
- 
-  const [cupOrCone, setCupOrCone] = useState("cone")
-  
-  const [flavour, setFlavour] = useState("שוקולד")
+  const [cupOrCone, setCupOrCone] = useState(ServingType.cone);
 
-
+  const [flavour, setFlavour] = useState("שוקולד");
 
   return (
-    <div className={'bg-white h-screen w-screen text-black text-center'}>  
-    <AppHeader></AppHeader>
-    <IceCreamResult   cupOrCone={cupOrCone}>
+    <div
+      className={
+        "bg-amber-300 h-screen w-screen text-black text-center flex flex-col align-center"
+      }
+    >
+      <AppHeader></AppHeader>
+      <IceCreamResult cupOrCone={cupOrCone} flavour={flavour}></IceCreamResult>
+      <Controls setCupOrCone={setCupOrCone} setFlavour={setFlavour}/>
+      {/* <div className="flex flex-col  items-center">
+        <div
+          className={
+            "bg-pink-300 flex flex-col p-2 gap-6 w-auto justify-center items-center"
+          }
+        >
+          <div className="flex flex-row gap-2">
+            <AppButton onClick={() => setCupOrCone(ServingType.cup)}>
+              ספל
+            </AppButton>
+            <AppButton onClick={() => setCupOrCone(ServingType.cone)}>
+              גביע
+            </AppButton>
+          </div> */}
 
-    </IceCreamResult>
-  
-      <AppButton  onClick={() =>  setCupOrCone("cup")}>
-         ספל
-      </AppButton>
-      <AppButton onClick={() =>  setCupOrCone("cone")}>
-          גביע
-      </AppButton>
-      <div className='flex flex-row gap-6 w-full justify-center'>
-       <button onClick={() =>  setFlavour("שוקולד")}>
-        שוקולד
-        </button>
-      <button onClick={() =>  setFlavour("וניל")}>
-        וניל
-      </button>
-          <button onClick={() =>  setFlavour("תות")}>
-        תות
-      </button>
+          {/* <div
+          className={
+            "bg-pink-300 flex flex-row p-2 gap-6 w-full justify-center"
+          }
+        > */}
+          <div className="flex flex-row gap-2">
+            <AppButton onClick={() => setFlavour("שוקולד")}>שוקולד</AppButton>
+            <AppButton onClick={() => setFlavour("וניל")}>וניל</AppButton>
+            <AppButton onClick={() => setFlavour("תות")}>תות</AppButton>
+          </div>
+        </div>
       </div>
-     
- 
-
-       <p>
-        הגשה ב
-        {cupOrCone === "cone" ? "גביע": "ספל" }
-      </p>
-
-      <p>
-
-       גלידה בטעם
-
-        {flavour}
-      </p>
- 
+      {/* </Controls> */}
     </div>
-  )
+  );
 }
-
-
